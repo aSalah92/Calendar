@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script defer src="./js/bootstrap.bundle.min.js"></script>
+    <script defer src="./js/script.js"></script>
+</head>
+<body>
+    <div class="container-fluid pt-5 bg-dark">
+        <div class="inner-container d-flex flex-column align-items-center gap-4 w-75 m-auto bg-light p-5 rounded-5">
+            <div class="year-box border-bottom border-2 border-black pb-3 d-flex gap-5 w-100 justify-content-center align-items-center">
+                <button id="pervious-year" class="h-50 btn btn-outline-light"><</button>
+                <h1 id="year-txt" class="text-center text-light fw-bolder">UNKNOWN</h1>
+                <button id="next-year" class="h-50 btn btn-outline-light">></button>
+                
+            </div>
+            <div class="month-box d-flex justify-content-center border-bottom border-2 border-black pb-3 w-100 gap-5">
+                <button id="pervious-month" class="btn btn-outline-light"><</button>
+                <h4 id="month-txt" class="text-center text-light fw-bolder">UNKNOWN</h4>
+                <button id="next-month" class="btn btn-outline-light">></button>
+            </div>
+            <div class="week-days d-flex w-100 justify-content-around text-light">
+                <h6>Sunday</h6>
+                <h6>Monday</h6>
+                <h6>Tuesday</h6>
+                <h6>Wednesday</h6>
+                <h6>Thursday</h6>
+                <h6>Friday</h6>
+                <h6>Saturday</h6>
+            </div>
+            <div id="days-nums" class="days-nums w-100 d-flex flex-column gap-5">
+                <div class="row1 d-flex justify-content-around">
+                    <div id="sunday1" class="days-of-month p-2">-</div>
+                    <div id="monday1" class="days-of-month p-2">-</div>
+                    <div id="tuesday1" class="days-of-month p-2">-</div>
+                    <div id="wednesday1" class="days-of-month p-2">-</div>
+                    <div id="thursday1" class="days-of-month p-2">-</div>
+                    <div id="friday1" class="days-of-month p-2">-</div>
+                    <div id="saturday1" class="days-of-month p-2">-</div>
+                </div>
+                <div class="row2 d-flex justify-content-around">
+                    <div id="sunday2" class="days-of-month p-2">-</div>
+                    <div id="monday2" class="days-of-month p-2">-</div>
+                    <div id="tuesday2" class="days-of-month p-2">-</div>
+                    <div id="wednesday2" class="days-of-month p-2">-</div>
+                    <div id="thursday2" class="days-of-month p-2">-</div>
+                    <div id="friday2" class="days-of-month p-2">-</div>
+                    <div id="saturday2" class="days-of-month p-2">-</div>
+                </div>
+                <div class="row3 d-flex justify-content-around">
+                    <div id="sunday3" class="days-of-month p-2">-</div>
+                    <div id="monday3" class="days-of-month p-2">-</div>
+                    <div id="tuesday3" class="days-of-month p-2">-</div>
+                    <div id="wednesday3" class="days-of-month p-2">-</div>
+                    <div id="thursday3" class="days-of-month p-2">-</div>
+                    <div id="friday3" class="days-of-month p-2">-</div>
+                    <div id="saturday3" class="days-of-month p-2">-</div>
+                </div>
+                <div class="row4 d-flex justify-content-around">
+                    <div id="sunday4" class="days-of-month p-2">-</div>
+                    <div id="monday4" class="days-of-month p-2">-</div>
+                    <div id="tuesday4" class="days-of-month p-2">-</div>
+                    <div id="wednesday4" class="days-of-month p-2">-</div>
+                    <div id="thursday4" class="days-of-month p-2">-</div>
+                    <div id="friday4" class="days-of-month p-2">-</div>
+                    <div id="saturday4" class="days-of-month p-2">-</div>
+                </div>
+                <div class="row5 d-flex justify-content-around">
+                    <div id="sunday5" class="days-of-month p-2">-</div>
+                    <div id="monday5" class="days-of-month p-2">-</div>
+                    <div id="tuesday5" class="days-of-month p-2">-</div>
+                    <div id="wednesday5" class="days-of-month p-2">-</div>
+                    <div id="thursday5" class="days-of-month p-2">-</div>
+                    <div id="friday5" class="days-of-month p-2">-</div>
+                    <div id="saturday5" class="days-of-month p-2">-</div>
+                </div>
+                <div class="row6 d-flex justify-content-around">
+                    <div id="sunday6" class="days-of-month p-2">-</div>
+                    <div id="monday6" class="days-of-month p-2">-</div>
+                    <div id="tuesday6" class="days-of-month p-2">-</div>
+                    <div id="wednesday6" class="days-of-month p-2">-</div>
+                    <div id="thursday6" class="days-of-month p-2">-</div>
+                    <div id="friday6" class="days-of-month p-2">-</div>
+                    <div id="saturday6" class="days-of-month p-2">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

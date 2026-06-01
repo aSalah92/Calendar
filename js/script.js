@@ -64,6 +64,7 @@ let monthsWithDays = [
   ["Dec", 31],
 ];
 
+let daysName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 // these are days in html tags which I will inject values in it
 
 const daysOfMonth = [
@@ -117,39 +118,21 @@ let monthName;
 let dayName;
 let dayNum;
 let monthDays;
-let firstDayInMonth;
 let stringDate;
+let startInjectionDay;
 function definingTodayDate() {
-  let now = new Date();
-  stringDate = now.toDateString();
-  stringDate = stringDate.split(" ");
+  // let now = new Date();
+  // stringDate = now.toDateString();
+  // stringDate = stringDate.split(" ");
+  stringDate = ["Fri", "Aug", "22", "2025"];
   console.log(stringDate);
-  yearNum = stringDate[3];
+  yearNum = +stringDate[3];
   monthName = stringDate[1];
   dayName = stringDate[0];
-  dayNum = stringDate[2];
+  dayNum = +stringDate[2];
   monthTxt.textContent = monthName;
   yearTxt.textContent = yearNum;
 }
-
-definingTodayDate();
-
-//getting the first day (Sunday, Monday, ....) in month
-function getFirstDay() {
-  if (dayNum - 28 > 0) {
-    firstDayInMonth = dayNum - 28;
-  } else if (dayNum - 21 > 0) {
-    firstDayInMonth = dayNum - 21;
-  } else if (dayNum - 14 > 0) {
-    firstDayInMonth = dayNum - 14;
-  } else if (dayNum - 7 > 0) {
-    firstDayInMonth = dayNum - 7;
-  } else {
-    firstDayInMonth = dayNum;
-  }
-}
-getFirstDay();
-
 function getDaysNumInMonth() {
   monthsWithDays.forEach((ele) => {
     if (ele[0] === monthName) {
@@ -157,192 +140,69 @@ function getDaysNumInMonth() {
     }
   });
 }
+
+definingTodayDate();
 getDaysNumInMonth();
 
-let startIndex;
-switch (dayName) {
+let startIndex = daysName.indexOf(dayName);
+for (let x = dayNum; x > 0; x--) {
+  if (x === 1) {
+    startInjectionDay = daysName[startIndex];
+  }
+  startIndex--;
+  if (startIndex < 0) {
+    startIndex = daysName.length - 1;
+  }
+}
+
+switch (startInjectionDay) {
   case "Sun":
-    if (firstDayInMonth > 1) {
-      startIndex = daysOfMonth.indexOf(sunday2);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(sunday2);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-        startIndex--;
-      }
-    } else {
-      startIndex = daysOfMonth.indexOf(sunday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(sunday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let sun = 0;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[sun].textContent = x;
+      sun++;
     }
     break;
   case "Mon":
-    if (firstDayInMonth > 2) {
-      startIndex = daysOfMonth.indexOf(monday2);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(monday2);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-        startIndex--;
-      }
-    } else {
-      startIndex = daysOfMonth.indexOf(monday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(monday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let mon = 1;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[mon].textContent = x;
+      mon++;
     }
     break;
   case "Tue":
-    if (firstDayInMonth > 3) {
-      startIndex = daysOfMonth.indexOf(tuesday2);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(tuesday2);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-        startIndex--;
-      }
-    } else {
-      startIndex = daysOfMonth.indexOf(tuesday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(tuesday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let tue = 2;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[tue].textContent = x;
+      tue++;
     }
     break;
   case "Wed":
-    if (firstDayInMonth > 4) {
-      startIndex = daysOfMonth.indexOf(wednesday2);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(wednesday2);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-        startIndex--;
-      }
-    } else {
-      startIndex = daysOfMonth.indexOf(wednesday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(wednesday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let wed = 3;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[wed].textContent = x;
+      wed++;
     }
     break;
   case "Thu":
-    if (firstDayInMonth > 5) {
-      startIndex = daysOfMonth.indexOf(thursday2);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(thursday2);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-        startIndex--;
-      }
-    } else {
-      startIndex = daysOfMonth.indexOf(thursday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(thursday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let thu = 4;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[thu].textContent = x;
+      thu++;
     }
     break;
   case "Fri":
-    if (firstDayInMonth > 6) {
-      startIndex = daysOfMonth.indexOf(friday2);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(friday2);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-        startIndex--;
-      }
-    } else {
-      startIndex = daysOfMonth.indexOf(friday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(friday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let fri = 5;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[fri].textContent = x;
+      fri++;
     }
     break;
   case "Sat":
-    if (firstDayInMonth > 7) {
-      // This condition is canceled because no way first Saturday in month can come as more than 7th of the month
-      //-------------------------------------------------------------
-      // startIndex = daysOfMonth.indexOf(saturday2);
-      // for (let x = firstDayInMonth; x <= monthDays; x++) {
-      //   daysOfMonth[startIndex].textContent = x;
-      //   startIndex++;
-      // }
-      // startIndex = daysOfMonth.indexOf(saturday2);
-      // startIndex--;
-      // for (let y = firstDayInMonth - 1; y > 0; y--) {
-      //   daysOfMonth[startIndex].textContent = y;
-      //   startIndex--;
-      // }
-    } else {
-      startIndex = daysOfMonth.indexOf(saturday1);
-      for (let x = firstDayInMonth; x <= monthDays; x++) {
-        daysOfMonth[startIndex].textContent = x;
-        startIndex++;
-      }
-      startIndex = daysOfMonth.indexOf(saturday1);
-      startIndex--;
-      for (let y = firstDayInMonth - 1; y > 0; y--) {
-        daysOfMonth[startIndex].textContent = y;
-      }
+    let sat = 6;
+    for (let x = 1; x <= monthDays; x++) {
+      daysOfMonth[sat].textContent = x;
+      sat++;
     }
     break;
 }

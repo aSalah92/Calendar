@@ -1,54 +1,14 @@
 let yearTxt = document.getElementById("year-txt");
 let monthTxt = document.getElementById("month-txt");
-let perviousYear = document.getElementById("pervious-year");
-let nextYear = document.getElementById("next-year");
 let PerviousMonth = document.getElementById("pervious-month");
 let nextMonth = document.getElementById("next-month");
-// days
-let sunday1 = document.getElementById("sunday1");
-let monday1 = document.getElementById("monday1");
-let tuesday1 = document.getElementById("tuesday1");
-let wednesday1 = document.getElementById("wednesday1");
-let thursday1 = document.getElementById("thursday1");
-let friday1 = document.getElementById("friday1");
-let saturday1 = document.getElementById("saturday1");
-let sunday2 = document.getElementById("sunday2");
-let monday2 = document.getElementById("monday2");
-let tuesday2 = document.getElementById("tuesday2");
-let wednesday2 = document.getElementById("wednesday2");
-let thursday2 = document.getElementById("thursday2");
-let friday2 = document.getElementById("friday2");
-let saturday2 = document.getElementById("saturday2");
-let sunday3 = document.getElementById("sunday3");
-let monday3 = document.getElementById("monday3");
-let tuesday3 = document.getElementById("tuesday3");
-let wednesday3 = document.getElementById("wednesday3");
-let thursday3 = document.getElementById("thursday3");
-let friday3 = document.getElementById("friday3");
-let saturday3 = document.getElementById("saturday3");
-let sunday4 = document.getElementById("sunday4");
-let monday4 = document.getElementById("monday4");
-let tuesday4 = document.getElementById("tuesday4");
-let wednesday4 = document.getElementById("wednesday4");
-let thursday4 = document.getElementById("thursday4");
-let friday4 = document.getElementById("friday4");
-let saturday4 = document.getElementById("saturday4");
-let sunday5 = document.getElementById("sunday5");
-let monday5 = document.getElementById("monday5");
-let tuesday5 = document.getElementById("tuesday5");
-let wednesday5 = document.getElementById("wednesday5");
-let thursday5 = document.getElementById("thursday5");
-let friday5 = document.getElementById("friday5");
-let saturday5 = document.getElementById("saturday5");
-let sunday6 = document.getElementById("sunday6");
-let monday6 = document.getElementById("monday6");
-let tuesday6 = document.getElementById("tuesday6");
-let wednesday6 = document.getElementById("wednesday6");
-let thursday6 = document.getElementById("thursday6");
-let friday6 = document.getElementById("friday6");
-let saturday6 = document.getElementById("saturday6");
+let firstParent = document.getElementById("first-parent");
+let innerContainer = document.getElementById("inner-container");
+let allDays = document.getElementsByClassName("days-of-month");
+let darkLightBtn = document.getElementById("dark-light-btn");
+let btnToggle = document.getElementById("btn-toggle");
+let weekDaysTitles = document.getElementById("week-days");
 
-// This array for defining how many days for each month
 let monthsWithDays = [
   ["Jan", 31],
   ["Feb", 28],
@@ -65,54 +25,7 @@ let monthsWithDays = [
 ];
 
 let daysName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-// these are days in html tags which I will inject values in it
 
-const daysOfMonth = [
-  sunday1,
-  monday1,
-  tuesday1,
-  wednesday1,
-  thursday1,
-  friday1,
-  saturday1,
-  sunday2,
-  monday2,
-  tuesday2,
-  wednesday2,
-  thursday2,
-  friday2,
-  saturday2,
-  sunday3,
-  monday3,
-  tuesday3,
-  wednesday3,
-  thursday3,
-  friday3,
-  saturday3,
-  sunday4,
-  monday4,
-  tuesday4,
-  wednesday4,
-  thursday4,
-  friday4,
-  saturday4,
-  sunday5,
-  monday5,
-  tuesday5,
-  wednesday5,
-  thursday5,
-  friday5,
-  saturday5,
-  sunday6,
-  monday6,
-  tuesday6,
-  wednesday6,
-  thursday6,
-  friday6,
-  saturday6,
-];
-
-// These variables and function are for getting today's day num, name
 let yearNum;
 let monthName;
 let dayName;
@@ -120,12 +33,11 @@ let dayNum;
 let monthDays;
 let stringDate;
 let startInjectionDay;
+
 function definingTodayDate() {
-  // let now = new Date();
-  // stringDate = now.toDateString();
-  // stringDate = stringDate.split(" ");
-  stringDate = ["Fri", "Aug", "22", "2025"];
-  console.log(stringDate);
+  let now = new Date();
+  stringDate = now.toDateString();
+  stringDate = stringDate.split(" ");
   yearNum = +stringDate[3];
   monthName = stringDate[1];
   dayName = stringDate[0];
@@ -141,68 +53,200 @@ function getDaysNumInMonth() {
   });
 }
 
+function daysInjection() {
+  let startIndex = daysName.indexOf(dayName);
+  for (let x = dayNum; x > 0; x--) {
+    if (x === 1) {
+      startInjectionDay = daysName[startIndex];
+    }
+    startIndex--;
+    if (startIndex < 0) {
+      startIndex = daysName.length - 1;
+    }
+  }
+
+  switch (startInjectionDay) {
+    case "Sun":
+      let sun = 0;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[sun].textContent = x;
+        sun++;
+      }
+      break;
+    case "Mon":
+      let mon = 1;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[mon].textContent = x;
+        mon++;
+      }
+      break;
+    case "Tue":
+      let tue = 2;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[tue].textContent = x;
+        tue++;
+      }
+      break;
+    case "Wed":
+      let wed = 3;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[wed].textContent = x;
+        wed++;
+      }
+      break;
+    case "Thu":
+      let thu = 4;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[thu].textContent = x;
+        thu++;
+      }
+      break;
+    case "Fri":
+      let fri = 5;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[fri].textContent = x;
+        fri++;
+      }
+      break;
+    case "Sat":
+      let sat = 6;
+      for (let x = 1; x <= monthDays; x++) {
+        allDays[sat].textContent = x;
+        sat++;
+      }
+      break;
+  }
+}
+
+function definingToday() {
+  allDays = Array.from(allDays);
+  allDays.forEach((ele) => {
+    ele.classList.remove("today-effect");
+    if (+ele.textContent === dayNum) {
+      ele.style.backgroundColor = "rgb(45, 41, 102)";
+      ele.style.color = "rgb(206, 193, 179)";
+      ele.style.hover;
+      ele.classList.add("today-effect");
+    }
+  });
+}
+
+let btnStatus = "dark";
+
+function darkAndLightBtn() {
+  // event.preventDefault();
+  if (btnStatus === "dark") {
+    btnToggle.style.right = "0";
+    btnStatus = "light";
+    firstParent.style.backgroundColor = "White";
+    darkLightBtn.style.border = "1px rgb(33, 37, 41) solid";
+    btnToggle.style.backgroundColor = "rgb(33, 37, 41)";
+    innerContainer.style.background =
+      "linear-gradient(to right, rgb(235, 235, 235), rgb(204, 204, 204))";
+    innerContainer.style.boxShadow = "-5px 0px 15px rgb(114, 114, 114)";
+    yearTxt.classList.remove("text-light");
+    yearTxt.classList.add("text-dark");
+    monthTxt.classList.remove("text-light");
+    monthTxt.classList.add("text-dark");
+    nextMonth.classList.remove("btn-outline-light");
+    PerviousMonth.classList.remove("btn-outline-light");
+    nextMonth.classList.add("btn-outline-dark");
+    PerviousMonth.classList.add("btn-outline-dark");
+    weekDaysTitles.classList.remove("text-light");
+    weekDaysTitles.classList.add("text-dark");
+    allDays.forEach((ele) => {
+      ele.style.backgroundColor = "White";
+      ele.style.border = "1px solid black";
+      ele.style.color = "rgb(33, 37, 41)";
+    });
+    definingToday();
+    localStorage.setItem("btnStatus", btnStatus);
+  } else if (btnStatus === "light") {
+    btnToggle.style.right = "50%";
+    btnStatus = "dark";
+    firstParent.style.backgroundColor = "black";
+    darkLightBtn.style.border = "1px rgb(206, 193, 179) solid";
+    btnToggle.style.backgroundColor = "rgb(206, 193, 179)";
+    innerContainer.style.background = "none";
+    innerContainer.style.backgroundColor = "rgb(33, 37, 41)";
+    innerContainer.style.boxShadow = "none";
+    yearTxt.classList.remove("text-dark");
+    yearTxt.classList.add("text-light");
+    monthTxt.classList.remove("text-dark");
+    monthTxt.classList.add("text-light");
+    nextMonth.classList.remove("btn-outline-dark");
+    PerviousMonth.classList.remove("btn-outline-dark");
+    nextMonth.classList.add("btn-outline-light");
+    PerviousMonth.classList.add("btn-outline-light");
+    weekDaysTitles.classList.remove("text-dark");
+    weekDaysTitles.classList.add("text-light");
+    allDays.forEach((ele) => {
+      ele.style.backgroundColor = "black";
+      ele.style.border = "1px solid azure";
+      ele.style.color = "rgb(206, 193, 179)";
+    });
+    definingToday();
+    localStorage.setItem("btnStatus", btnStatus);
+  }
+}
+
+function applyingLastStatus() {
+  btnStatus = localStorage.getItem("btnStatus");
+  if (btnStatus === "light") {
+    btnToggle.style.right = "0";
+    firstParent.style.backgroundColor = "White";
+    darkLightBtn.style.border = "1px rgb(33, 37, 41) solid";
+    btnToggle.style.backgroundColor = "rgb(33, 37, 41)";
+    innerContainer.style.background =
+      "linear-gradient(to right, rgb(235, 235, 235), rgb(204, 204, 204))";
+    innerContainer.style.boxShadow = "-5px 0px 15px rgb(114, 114, 114)";
+    yearTxt.classList.remove("text-light");
+    yearTxt.classList.add("text-dark");
+    monthTxt.classList.remove("text-light");
+    monthTxt.classList.add("text-dark");
+    nextMonth.classList.remove("btn-outline-light");
+    PerviousMonth.classList.remove("btn-outline-light");
+    nextMonth.classList.add("btn-outline-dark");
+    PerviousMonth.classList.add("btn-outline-dark");
+    weekDaysTitles.classList.remove("text-light");
+    weekDaysTitles.classList.add("text-dark");
+    allDays.forEach((ele) => {
+      ele.style.backgroundColor = "White";
+      ele.style.border = "1px solid black";
+      ele.style.color = "rgb(33, 37, 41)";
+    });
+    definingToday();
+  } else if (btnStatus === "dark") {
+    btnToggle.style.right = "50%";
+    firstParent.style.backgroundColor = "black";
+    darkLightBtn.style.border = "1px rgb(206, 193, 179) solid";
+    btnToggle.style.backgroundColor = "rgb(206, 193, 179)";
+    innerContainer.style.background = "none";
+    innerContainer.style.backgroundColor = "rgb(33, 37, 41)";
+    innerContainer.style.boxShadow = "none";
+    yearTxt.classList.remove("text-dark");
+    yearTxt.classList.add("text-light");
+    monthTxt.classList.remove("text-dark");
+    monthTxt.classList.add("text-light");
+    nextMonth.classList.remove("btn-outline-dark");
+    PerviousMonth.classList.remove("btn-outline-dark");
+    nextMonth.classList.add("btn-outline-light");
+    PerviousMonth.classList.add("btn-outline-light");
+    weekDaysTitles.classList.remove("text-dark");
+    weekDaysTitles.classList.add("text-light");
+    allDays.forEach((ele) => {
+      ele.style.backgroundColor = "black";
+      ele.style.border = "1px solid azure";
+      ele.style.color = "rgb(206, 193, 179)";
+    });
+    definingToday();
+  }
+}
+
 definingTodayDate();
 getDaysNumInMonth();
+daysInjection();
+definingToday();
+applyingLastStatus();
 
-let startIndex = daysName.indexOf(dayName);
-for (let x = dayNum; x > 0; x--) {
-  if (x === 1) {
-    startInjectionDay = daysName[startIndex];
-  }
-  startIndex--;
-  if (startIndex < 0) {
-    startIndex = daysName.length - 1;
-  }
-}
-
-switch (startInjectionDay) {
-  case "Sun":
-    let sun = 0;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[sun].textContent = x;
-      sun++;
-    }
-    break;
-  case "Mon":
-    let mon = 1;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[mon].textContent = x;
-      mon++;
-    }
-    break;
-  case "Tue":
-    let tue = 2;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[tue].textContent = x;
-      tue++;
-    }
-    break;
-  case "Wed":
-    let wed = 3;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[wed].textContent = x;
-      wed++;
-    }
-    break;
-  case "Thu":
-    let thu = 4;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[thu].textContent = x;
-      thu++;
-    }
-    break;
-  case "Fri":
-    let fri = 5;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[fri].textContent = x;
-      fri++;
-    }
-    break;
-  case "Sat":
-    let sat = 6;
-    for (let x = 1; x <= monthDays; x++) {
-      daysOfMonth[sat].textContent = x;
-      sat++;
-    }
-    break;
-}
+darkLightBtn.addEventListener("click", darkAndLightBtn);

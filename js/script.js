@@ -55,9 +55,11 @@ function getDaysNumInMonth() {
 
 function daysInjection() {
   let startIndex = daysName.indexOf(dayName);
+  console.log(startIndex);
   for (let x = dayNum; x > 0; x--) {
     if (x === 1) {
       startInjectionDay = daysName[startIndex];
+      console.log(startInjectionDay);
     }
     startIndex--;
     if (startIndex < 0) {
@@ -125,16 +127,14 @@ function definingToday() {
     if (+ele.textContent === dayNum) {
       ele.style.backgroundColor = "rgb(45, 41, 102)";
       ele.style.color = "rgb(206, 193, 179)";
-      ele.style.hover;
       ele.classList.add("today-effect");
     }
   });
 }
 
 let btnStatus = "dark";
-
 function darkAndLightBtn() {
-  // event.preventDefault();
+  event.preventDefault();
   if (btnStatus === "dark") {
     btnToggle.style.right = "0";
     btnStatus = "light";
@@ -191,7 +191,9 @@ function darkAndLightBtn() {
 }
 
 function applyingLastStatus() {
-  btnStatus = localStorage.getItem("btnStatus");
+  if (localStorage.getItem("btnStatus") !== null) {
+    btnStatus = localStorage.getItem("btnStatus");
+  }
   if (btnStatus === "light") {
     btnToggle.style.right = "0";
     firstParent.style.backgroundColor = "White";
